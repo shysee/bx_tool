@@ -34,9 +34,11 @@ foreach ($spec in $specs) {
 
 ## 发布
 
-将首行严格为 `Release vN.N.N` 的提交推送到 `main`，例如 `Release v0.1.0`。Windows Actions 构建四个 EXE 并运行 smoke test，随后创建指向该提交的 Release，上传 `bx_tool-windows.zip` 和 `bx_tool-windows.zip.sha256`。每次发布使用新的版本号。
+在 Windows 上从准备发布的源码提交构建四个 EXE。用合成 PDF 运行三个独立转换器并检查 XLSX 中的数据，启动统一 GUI 并确认窗口正常显示。将本次构建的四个 EXE 压缩为 `bx_tool-windows.zip`，生成同目录的 `bx_tool-windows.zip.sha256`。
 
-可在 PowerShell 中计算下载包的 SHA256，并与随 Release 提供的校验值比对。
+由有发布权限的维护者在 GitHub 的 Releases 页面手动创建版本。选择新版本标签，将其指向构建使用的提交，上传 ZIP 和 SHA256 文件后发布。发布后核对标签指向的提交及两个附件。
+
+下载后可在 PowerShell 中计算 ZIP 的 SHA256，并与随 Release 提供的校验值比对。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\bx_tool-windows.zip'
